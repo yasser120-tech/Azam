@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YASSER TECH TV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<style>
+body{
+  margin:0;
+  background:#0a0a0a;
+  color:#fff;
+  font-family:Arial, sans-serif;
+}
+header{
+  background:#111;
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  color:#00ffcc;
+}
+.container{
+  display:flex;
+  height:calc(100vh - 60px);
+}
+.channels{
+  width:32%;
+  background:#151515;
+  overflow-y:auto;
+}
+.section{
+  padding:8px;
+  font-size:13px;
+  background:#101010;
+  color:#aaa;
+}
+.channel{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  border-bottom:1px solid #222;
+  cursor:pointer;
+}
+.channel img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  background:#000;
+  padding:4px;
+  border-radius:6px;
+}
+.channel:hover{
+  background:#00ffcc;
+  color:#000;
+}
+.player{
+  width:68%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+}
+video{
+  width:95%;
+  max-height:95%;
+  background:#000;
+}
+footer{
+  background:#111;
+  text-align:center;
+  padding:8px;
+  font-size:12px;
+  color:#aaa;
+}
+@media(max-width:768px){
+  .container{flex-direction:column;}
+  .channels,.player{width:100%;height:50%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>📺 YASSER TECH TV</header>
+
+<div class="container">
+  <div class="channels">
+
+    <div class="section">🌍 INTERNATIONAL FREE CHANNELS</div>
+
+    <div class="channel" onclick="playChannel('https://dwamdstream103.akamaized.net/hls/live/2015525/dwstream103/index.m3u8')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/DW_Logo_2012.svg">
+      DW News
+    </div>
+
+    <div class="channel" onclick="playChannel('https://live-hls-web-aje.getaj.net/AJE/index.m3u8')">
+      <img src="https://upload.wikimedia.org/wikipedia/en/f/f2/Al_Jazeera_English_logo.svg">
+      Al Jazeera English
+    </div>
+
+    <div class="channel" onclick="playChannel('https://static.france24.com/live/F24_EN_HI_HLS/live_web.m3u8')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/France_24_logo.svg">
+      France 24 (EN)
+    </div>
+
+    <div class="channel" onclick="playChannel('https://static.france24.com/live/F24_FR_HI_HLS/live_web.m3u8')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/France_24_logo.svg">
+      France 24 (FR)
+    </div>
+
+    <div class="channel" onclick="playChannel('https://rt-glb.rttv.com/live/rtnews/playlist.m3u8')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Russia-today-logo.svg">
+      RT News
+    </div>
+
+    <div class="channel" onclick="playChannel('https://nasatv-lh.akamaihd.net/i/NASA_101@319270/master.m3u8')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg">
+      NASA TV
+    </div>
+
+    <div class="section">🇹🇿 TANZANIA (INFO)</div>
+
+    <div class="section">
+      ⚠️ Tanzania TV nyingi (TBC, Wasafi, Azam) <br>
+      hazina <b>public .m3u8 official</b>. <br>
+      Ndiyo maana haziwezi kuchezwa kwenye website bila ruhusa.
+    </div>
+
+  </div>
+
+  <div class="player">
+    <video id="video" controls autoplay muted></video>
+  </div>
+</div>
+
+<footer>
+© 2026 YASSER TECH TV • Free & Public Streaming
+</footer>
+
+<script>
+let video = document.getElementById("video");
+let hls;
+
+function playChannel(url){
+  if(Hls.isSupported()){
+    if(hls){hls.destroy();}
+    hls = new Hls();
+    hls.loadSource(url);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, function(){
+      video.play();
+    });
+  } else if(video.canPlayType("application/vnd.apple.mpegurl")){
+    video.src = url;
+    video.play();
+  } else {
+    alert("Browser yako hai-support stream hii.");
+  }
+}
+</script>
+
+</body>
+</html>
